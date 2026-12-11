@@ -703,11 +703,10 @@ function MiniGameArena({
                     <button
                       key={idx}
                       onClick={() => handlePlaceShipCell(idx)}
-                      className={`aspect-square rounded-xl border text-xs font-black transition ${
-                        hasShip
+                      className={`aspect-square rounded-xl border text-xs font-black transition ${hasShip
                           ? 'bg-[#84A98C] border-[#F4F1EA] text-[#0B120E]'
                           : 'bg-[#0B120E] border-[#26382E] text-[#8F9E94] hover:border-[#84A98C]/50'
-                      }`}
+                        }`}
                     >
                       {hasShip ? 'SHIP' : '·'}
                     </button>
@@ -733,11 +732,10 @@ function MiniGameArena({
               <button
                 disabled={myShips.size < 5}
                 onClick={handleLockFleetAndStart}
-                className={`w-full rounded-xl py-3.5 text-sm font-extrabold tracking-wide transition ${
-                  myShips.size === 5
+                className={`w-full rounded-xl py-3.5 text-sm font-extrabold tracking-wide transition ${myShips.size === 5
                     ? 'bg-[#84A98C] text-[#0B120E] shadow-lg active:scale-95'
                     : 'bg-[#121C16] border border-[#26382E] text-[#8F9E94] opacity-50'
-                }`}
+                  }`}
               >
                 LOCK FLEET & LAUNCH ({myShips.size}/5)
               </button>
@@ -788,13 +786,12 @@ function MiniGameArena({
                         resolveMatch(false, `Out of torpedoes! Found ${totalHits}/5 hull segments.`, false);
                       }
                     }}
-                    className={`aspect-square rounded-xl border text-xs font-black transition ${
-                      !isRev
+                    className={`aspect-square rounded-xl border text-xs font-black transition ${!isRev
                         ? 'bg-[#121C16] border-[#26382E] text-[#8F9E94]'
                         : isShip
-                        ? 'bg-[#84A98C] border-[#F4F1EA] text-[#0B120E]'
-                        : 'bg-[#801830]/30 border-[#B5344F]/50 text-[#B5344F]'
-                    }`}
+                          ? 'bg-[#84A98C] border-[#F4F1EA] text-[#0B120E]'
+                          : 'bg-[#801830]/30 border-[#B5344F]/50 text-[#B5344F]'
+                      }`}
                   >
                     {!isRev ? '·' : isShip ? 'HIT' : '×'}
                   </button>
@@ -812,15 +809,14 @@ function MiniGameArena({
                   return (
                     <div
                       key={i}
-                      className={`h-4 rounded-sm ${
-                        mine && hit
+                      className={`h-4 rounded-sm ${mine && hit
                           ? 'bg-[#B5344F]'
                           : mine
-                          ? 'bg-[#84A98C]'
-                          : hit
-                          ? 'bg-[#26382E]'
-                          : 'bg-[#0B120E]'
-                      }`}
+                            ? 'bg-[#84A98C]'
+                            : hit
+                              ? 'bg-[#26382E]'
+                              : 'bg-[#0B120E]'
+                        }`}
                     />
                   );
                 })}
@@ -876,13 +872,12 @@ function MiniGameArena({
                         resolveMatch(false, `Rival connected ${needed} Burgundy discs!`, false);
                       }
                     }}
-                    className={`aspect-square rounded-full border transition ${
-                      cell === 1
+                    className={`aspect-square rounded-full border transition ${cell === 1
                         ? 'bg-[#84A98C] border-[#F4F1EA]'
                         : cell === 2
-                        ? 'bg-[#801830] border-[#B5344F]'
-                        : 'bg-[#17241D] border-[#26382E]'
-                    }`}
+                          ? 'bg-[#801830] border-[#B5344F]'
+                          : 'bg-[#17241D] border-[#26382E]'
+                      }`}
                   />
                 ))
               )}
@@ -964,13 +959,12 @@ function MiniGameArena({
                       else setTttBoard(Array(16).fill(0));
                     }
                   }}
-                  className={`aspect-square rounded-2xl border text-2xl font-black transition ${
-                    val === 1
+                  className={`aspect-square rounded-2xl border text-2xl font-black transition ${val === 1
                       ? 'bg-[#84A98C]/25 border-[#84A98C] text-[#84A98C]'
                       : val === 2
-                      ? 'bg-[#801830]/35 border-[#B5344F] text-[#B5344F]'
-                      : 'bg-[#0B120E] border-[#26382E] text-[#8F9E94]'
-                  }`}
+                        ? 'bg-[#801830]/35 border-[#B5344F] text-[#B5344F]'
+                        : 'bg-[#0B120E] border-[#26382E] text-[#8F9E94]'
+                    }`}
                 >
                   {val === 1 ? 'X' : val === 2 ? 'O' : ''}
                 </button>
@@ -1058,13 +1052,12 @@ function MiniGameArena({
                       resolveMatch(true, `Controlled ${sageCount}/16 cells!`);
                     }
                   }}
-                  className={`flex h-16 items-center justify-center rounded-xl border font-bold ${
-                    cell.owner === 1
+                  className={`flex h-16 items-center justify-center rounded-xl border font-bold ${cell.owner === 1
                       ? 'border-[#84A98C] bg-[#84A98C]/25 text-[#F4F1EA]'
                       : cell.owner === 2
-                      ? 'border-[#B5344F] bg-[#801830]/35 text-[#F4F1EA]'
-                      : 'border-[#26382E] bg-[#0B120E] text-[#8F9E94]'
-                  }`}
+                        ? 'border-[#B5344F] bg-[#801830]/35 text-[#F4F1EA]'
+                        : 'border-[#26382E] bg-[#0B120E] text-[#8F9E94]'
+                    }`}
                 >
                   {'●'.repeat(cell.count) || '·'}
                 </button>
@@ -1179,9 +1172,8 @@ function MiniGameArena({
                       setCutWires(next);
                       if (next.length === 4) resolveMatch(true, 'Bomb defused!');
                     }}
-                    className={`rounded-xl py-4 font-bold border ${
-                      isCut ? 'border-[#26382E] bg-[#0B120E] text-[#8F9E94] line-through' : 'border-[#84A98C]/50 bg-[#121C16] text-[#F4F1EA]'
-                    }`}
+                    className={`rounded-xl py-4 font-bold border ${isCut ? 'border-[#26382E] bg-[#0B120E] text-[#8F9E94] line-through' : 'border-[#84A98C]/50 bg-[#121C16] text-[#F4F1EA]'
+                      }`}
                   >
                     {w}
                   </button>
@@ -1212,9 +1204,8 @@ function MiniGameArena({
                 resolveMatch(false, `Too slow (${reaction}ms — needed <${limit}ms).`, false);
               }
             }}
-            className={`w-full rounded-2xl py-16 text-xl font-black transition ${
-              drawState === 'go' ? 'bg-[#84A98C] text-[#0B120E]' : 'bg-[#801830]/40 border border-[#B5344F] text-[#F4F1EA]'
-            }`}
+            className={`w-full rounded-2xl py-16 text-xl font-black transition ${drawState === 'go' ? 'bg-[#84A98C] text-[#0B120E]' : 'bg-[#801830]/40 border border-[#B5344F] text-[#F4F1EA]'
+              }`}
           >
             {drawState === 'go' ? 'STRIKE NOW!' : `HOLD STEADY... ${variant.id === 'best2' ? `(${drawWins}/2)` : ''}`}
           </button>
@@ -1241,9 +1232,8 @@ function MiniGameArena({
                     setUserSeq(next);
                     if (next.length === seqLen) resolveMatch(true, 'Sequence decrypted!');
                   }}
-                  className={`h-24 rounded-2xl border font-bold transition ${
-                    litPad === pad ? 'bg-[#84A98C] text-[#0B120E]' : 'bg-[#121C16] border-[#26382E] text-[#F4F1EA]'
-                  }`}
+                  className={`h-24 rounded-2xl border font-bold transition ${litPad === pad ? 'bg-[#84A98C] text-[#0B120E]' : 'bg-[#121C16] border-[#26382E] text-[#F4F1EA]'
+                    }`}
                 >
                   NODE 0{pad + 1}
                 </button>
@@ -1393,9 +1383,8 @@ function MiniGameArena({
 
       {phase !== 'playing' ? (
         <div
-          className={`rounded-2xl p-6 text-center border ${
-            phase === 'won' ? 'bg-[#84A98C]/20 border-[#84A98C]' : 'bg-[#801830]/25 border-[#B5344F]'
-          }`}
+          className={`rounded-2xl p-6 text-center border ${phase === 'won' ? 'bg-[#84A98C]/20 border-[#84A98C]' : 'bg-[#801830]/25 border-[#B5344F]'
+            }`}
         >
           <p className="text-2xl font-black">{phase === 'won' ? 'VICTORY' : 'ROUND LOST'}</p>
           <p className="mt-1 text-xs text-[#D7DDD9]">{statusText}</p>
@@ -1425,11 +1414,11 @@ export default function App() {
   );
   const roomRef = useRef(null);
 
-  const [onboarded, setOnboarded] = useState(false);
-  const [playerName, setPlayerName] = useState('');
-  const [dobMonth, setDobMonth] = useState('12');
-  const [dobDay, setDobDay] = useState('15');
-  const [dobYear, setDobYear] = useState('2003');
+  const [onboarded, setOnboarded] = useState(() => Boolean(savedProfile?.playerName));
+  const [playerName, setPlayerName] = useState(() => savedProfile?.playerName || '');
+  const [dobMonth, setDobMonth] = useState(() => savedProfile?.dobMonth || '12');
+  const [dobDay, setDobDay] = useState(() => savedProfile?.dobDay || '15');
+  const [dobYear, setDobYear] = useState(() => savedProfile?.dobYear || '2003');
 
   // Stealth 5-tap secret creator drawer
   const [logoTaps, setLogoTaps] = useState(0);
@@ -1531,28 +1520,29 @@ export default function App() {
   };
 
   const handleEnterArena = (e) => {
-  e?.preventDefault();
-  const cleanName = playerName.trim();
-  if (!cleanName) return;
+    e?.preventDefault();
+    const cleanName = playerName.trim();
+    if (!cleanName) return;
 
-  try {
-    localStorage.setItem(
-      PROFILE_STORAGE_KEY,
-      JSON.stringify({
-        playerId: playerIdRef.current,
-        playerName: cleanName,
-        dobMonth,
-        dobDay,
-        dobYear,
-      })
-    );
-  } catch (err) {
-    console.error('Failed to save profile:', err);
-  }
+    try {
+      localStorage.setItem(
+        PROFILE_STORAGE_KEY,
+        JSON.stringify({
+          playerId: playerIdRef.current,
+          playerName: cleanName,
+          dobMonth,
+          dobDay,
+          dobYear,
+        })
+      );
+      navigator.storage?.persist?.();
+    } catch (err) {
+      console.error('Failed to save profile:', err);
+    }
 
-  setPlayerName(cleanName);
-  setOnboarded(true);
-};
+    setPlayerName(cleanName);
+    setOnboarded(true);
+  };
 
   const launchRandomRound = () => {
     const pick = GAMES[Math.floor(Math.random() * GAMES.length)];
@@ -1795,21 +1785,20 @@ export default function App() {
               </span>
             </div>
             <span
-              className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
-                peerName
+              className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${peerName
                   ? 'bg-[#84A98C]/20 text-[#84A98C]'
                   : roomStatus === 'SUBSCRIBED'
-                  ? 'bg-[#A3B18A]/15 text-[#A3B18A]'
-                  : 'bg-[#801830]/25 text-[#B5344F]'
-              }`}
+                    ? 'bg-[#A3B18A]/15 text-[#A3B18A]'
+                    : 'bg-[#801830]/25 text-[#B5344F]'
+                }`}
             >
               {peerName
                 ? `LINKED: ${peerName}`
                 : roomStatus === 'SUBSCRIBED'
-                ? 'READY FOR P2'
-                : hasSupabaseConfig
-                ? roomStatus
-                : 'SOLO / ADD .ENV'}
+                  ? 'READY FOR P2'
+                  : hasSupabaseConfig
+                    ? roomStatus
+                    : 'SOLO / ADD .ENV'}
             </span>
           </div>
 
@@ -1887,11 +1876,10 @@ export default function App() {
                 <button
                   key={cat}
                   onClick={() => setSelectedCategory(cat)}
-                  className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
-                    selectedCategory === cat
+                  className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold transition ${selectedCategory === cat
                       ? 'bg-[#84A98C] text-[#0B120E]'
                       : 'bg-[#121C16] border border-[#26382E] text-[#8F9E94]'
-                  }`}
+                    }`}
                 >
                   {cat}
                 </button>
@@ -1913,11 +1901,10 @@ export default function App() {
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex items-start gap-3">
                         <div
-                          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border ${
-                            isBurgundy
+                          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border ${isBurgundy
                               ? 'bg-[#801830]/25 border-[#B5344F]/50 text-[#B5344F]'
                               : 'bg-[#84A98C]/20 border-[#84A98C]/40 text-[#84A98C]'
-                          }`}
+                            }`}
                         >
                           <Icon className="h-5 w-5" />
                         </div>
