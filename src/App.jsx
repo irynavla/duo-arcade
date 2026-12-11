@@ -7,9 +7,6 @@ import {
 } from 'lucide-react';
 import { joinGameRoom, hasSupabaseConfig } from './lib/roomClient';
 
-// ============================================================================
-// CUSTOMIZE HIS BIRTHDAY HERE (STEALTH — TAP LOGO 5 TIMES TO EDIT IN-APP)
-// ============================================================================
 const DEFAULT_BIRTHDAY_CONFIG = {
   targetMonth: '12', // '01' to '12'
   targetDay: '11',   // '01' to '31'
@@ -17,6 +14,8 @@ const DEFAULT_BIRTHDAY_CONFIG = {
   customNote:
     "Happy Birthday! You got to stop winning, but today is an exception",
 };
+
+const PROFILE_STORAGE_KEY = 'duo_arcade_profile_v1';
 
 const CATEGORIES = ['ALL', 'CLASSIC', 'STRATEGY', 'REFLEX', 'TACTICAL', 'MIND'];
 
@@ -1412,7 +1411,18 @@ function MiniGameArena({
 // MAIN APPLICATION
 // ============================================================================
 export default function App() {
-  const playerIdRef = useRef(`p_${Math.random().toString(36).slice(2, 9)}`);
+  const savedProfile = useMemo(() => {
+    try {
+      const raw = localStorage.getItem(PROFILE_STORAGE_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch {
+      return null;
+    }
+  }, []);
+
+  const playerIdRef = useRef(
+    savedProfile?.playerId || `p_${Math.random().toString(36).slice(2, 9)}`
+  );
   const roomRef = useRef(null);
 
   const [onboarded, setOnboarded] = useState(false);
