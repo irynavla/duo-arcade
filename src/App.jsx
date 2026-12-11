@@ -1530,6 +1530,30 @@ export default function App() {
     setSessionKey((k) => k + 1);
   };
 
+  const handleEnterArena = (e) => {
+  e?.preventDefault();
+  const cleanName = playerName.trim();
+  if (!cleanName) return;
+
+  try {
+    localStorage.setItem(
+      PROFILE_STORAGE_KEY,
+      JSON.stringify({
+        playerId: playerIdRef.current,
+        playerName: cleanName,
+        dobMonth,
+        dobDay,
+        dobYear,
+      })
+    );
+  } catch (err) {
+    console.error('Failed to save profile:', err);
+  }
+
+  setPlayerName(cleanName);
+  setOnboarded(true);
+};
+
   const launchRandomRound = () => {
     const pick = GAMES[Math.floor(Math.random() * GAMES.length)];
     const randVar = Math.floor(Math.random() * pick.variants.length);
