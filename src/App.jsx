@@ -1690,7 +1690,7 @@ export default function App() {
             </div>
 
             <button
-              onClick={() => setOnboarded(true)}
+              onClick={handleEnterArena}
               className="w-full rounded-xl bg-[#84A98C] py-3.5 text-sm font-extrabold tracking-wide text-[#0B120E] shadow-lg active:scale-[0.98]"
             >
               ENTER ARENA
